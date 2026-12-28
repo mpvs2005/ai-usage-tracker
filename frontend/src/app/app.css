@@ -1,0 +1,86 @@
+/* ---------- página ---------- */
+div {
+  max-width: 960px;
+  margin: 32px auto;
+  padding: 0 16px;
+  font-family: system-ui, Arial, sans-serif;
+  color: #1f2937;
+}
+
+h1 {
+  font-size: 22px;
+  margin: 8px 0 12px;
+}
+
+p {
+  margin: 6px 0;
+}
+
+/* ---------- botão ---------- */
+button {
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+/* ---------- campos ---------- */
+label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 16px 4px 0;
+  font-weight: 600;
+}
+
+input {
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 15px;
+}
+
+input:focus {
+  outline: 2px solid #93c5fd;
+  border-color: #2563eb;
+}
+
+/* ---------- tabelas ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0 8px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+th {
+  background: #f3f4f6;
+  text-align: left;
+  font-size: 14px;
+  padding: 10px 12px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 14px;
+}
+
+tbody tr:nth-child(even) {
+  background: #fafafa;
+}
+
+tbody tr:hover {
+  background: #eff6ff;
+}

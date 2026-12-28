@@ -1,0 +1,107 @@
+<div translate="no">
+  <button (click)="carregar()">Atualizar</button>
+
+  <p>Total de casos: {{ soma_total_casos() }}</p>
+<p>Quantidade total: {{ soma_total() }}</p>
+
+  <label>Developer <input [(ngModel)]="filtro_dev" placeholder="ex.: Digite aqui" /></label>
+  <label>Mês <input type="month" [(ngModel)]="filtro_mes" /></label>
+  <p>{{ temFiltro() }}</p>
+
+  <!-- TABELA DE EVENTOS -->
+  <table>
+    <thead>
+      <tr>
+        <th>Developer</th>
+        <th>Ferramenta</th>
+        <th>Quantidade</th>
+        <th>Custo</th>
+        <th>Data</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- para cada e (item dentro do json) de eventos; event_id é a chave -->
+      @for (e of eventos(); track e.event_id) {
+        @if (filtro_dev() === '' && (filtro_mes() === '' || e.timestamp.startsWith(filtro_mes()))) {
+          <tr>
+            <td>{{ e.developer_id }}</td>
+            <td>{{ e.tool }}</td>
+            <td>{{ e.quantity }}</td>
+            <td>{{ e.cost_usd }}</td>
+            <td>{{ e.timestamp | date: 'dd/MM/yyyy HH:mm' }}</td>
+          </tr>
+        }
+
+        @if (e.developer_id.includes(filtro_dev()) && !(filtro_dev() === '') && (filtro_mes() === '' || e.timestamp.startsWith(filtro_mes()))) {
+          <tr>
+            <td>{{ e.developer_id }}</td>
+            <td>{{ e.tool }}</td>
+            <td>{{ e.quantity }}</td>
+            <td>{{ e.cost_usd }}</td>
+            <td>{{ e.timestamp | date: 'dd/MM/yyyy HH:mm' }}</td>
+          </tr>
+        }
+      }
+    </tbody>
+  </table>
+
+  <br>
+  <br>
+  <h1>Tabela por ferramenta</h1>
+
+  <!-- TABELA POR FERRAMENTA -->
+  <table>
+    <thead>
+      <tr>
+        <th>Ferramenta</th>
+        <th>Quantidade</th>
+        <th>Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Copilot</td>
+        <td>{{ soma_quantity_copilot() }}</td>
+        <td>{{ soma_custo_copilot() }}</td>
+      </tr>
+      <tr>
+        <td>Devin</td>
+        <td>{{ soma_quantity_devin() }}</td>
+        <td>{{ soma_custo_devin() }}</td>
+      </tr>
+      <tr>
+        <td>Bedrock</td>
+        <td>{{ soma_quantity_bedrock() }}</td>
+        <td>{{ soma_custo_bedrock() }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <br>
+  <br>
+  <h1>Eventos mais recentes</h1>
+
+  <!-- TABELA DOS MAIS RECENTES -->
+  <table>
+    <thead>
+      <tr>
+        <th>Data</th>
+        <th>Developer</th>
+        <th>Ferramenta</th>
+        <th>Quantidade</th>
+        <th>Custo</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (e of recentes(); track e.event_id) {
+        <tr>
+          <td>{{ e.timestamp | date: 'dd/MM/yyyy HH:mm' }}</td>
+          <td>{{ e.developer_id }}</td>
+          <td>{{ e.tool }}</td>
+          <td>{{ e.quantity }}</td>
+          <td>{{ e.cost_usd }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
